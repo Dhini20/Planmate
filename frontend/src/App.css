@@ -1,0 +1,83 @@
+/* Custom CSS for the overlay forms, and global dark/light mode styles */
+
+.form-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.form-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.form-container {
+    background-color: #fff;
+    padding: 2.5rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    max-width: 28rem;
+    width: 90%;
+    position: relative;
+    color: #1f2937; /* Default text color for form */
+}
+
+/* Dark mode adjustments for form container */
+.dark-mode .form-container {
+    background-color: #1f2937;
+    color: #f3f4f6;
+}
+
+.close-button {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    color: #4b5563;
+    cursor: pointer;
+}
+
+.close-button:hover {
+    color: #111827;
+}
+
+.dark-mode .close-button {
+    color: #9ca3af;
+}
+
+.dark-mode .close-button:hover {
+    color: #e5e7eb;
+}
+
+
+/* Responsive padding for sections */
+@media (max-width: 768px) {
+    .section-padding {
+        padding-top: 5rem;
+    }
+}
+
+/* Global Dark/Light Mode styles for the body */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.light-mode {
+  background-color: #ffffff; /* white */
+  color: #1f2937; /* gray-800 */
+}
+
+body.dark-mode {
+  background-color: #111827; /* gray-900 */
+  color: #f3f4f6; /* gray-100 */
+}
