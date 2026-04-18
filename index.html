@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlanMate - planning unforgettable moments</title>
+    <!-- Inline theme init script to avoid flash of default (light) background before React mounts -->
+    <script>
+      (function() {
+        try {
+          var stored = null;
+          try { stored = localStorage.getItem('darkMode'); } catch(e) {}
+          var prefersDark = stored !== null ? (stored === 'true') : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (prefersDark) document.documentElement.classList.add('dark');
+        } catch (e) { /* ignore */ }
+
+        // Add a lightweight error overlay early so uncaught errors during module loading or initial render
+        // show a visible message instead of leaving the screen blank. This is helpful for debugging in dev.
+        try {
+          function showErrorOverlay(msg, stack) {
+            if (document.getElementById('__pm-error-overlay')) return;
+            var o = document.createElement('div');
+            o.id = '__pm-error-overlay';
+            o.style.position = 'fixed';
+            o.style.inset = '0';
+            o.style.zIndex = 99999;
+            o.style.background = 'rgba(0,0,0,0.85)';
+            o.style.color = '#fff';
+            o.style.padding = '20px';
+            o.style.fontFamily = 'system-ui,Segoe UI,Roboto,Helvetica';
+            o.style.overflow = 'auto';
+            o.innerHTML = '<div style="max-width:900px;margin:40px auto">'
+              + '<h2 style="margin:0 0 8px;font-size:20px">JavaScript Error</h2>'
+              + '<pre style="white-space:pre-wrap;background:#111;padding:12px;border-radius:6px;color:#fff">' + (msg || 'Unknown error') + '</pre>'
+              + (stack ? ('<pre style="white-space:pre-wrap;background:#111;padding:12px;border-radius:6px;color:#fff;margin-top:8px">' + stack + '</pre>') : '')
+              + '<div style="margin-top:12px"><button id="__pm-error-dismiss" style="padding:8px 12px;border-radius:6px;background:#fff;color:#000;border:0;cursor:pointer">Dismiss</button></div>'
+              + '</div>';
+            document.body.appendChild(o);
+            document.getElementById('__pm-error-dismiss').onclick = function(){ o.remove(); };
+          }
+
+          window.addEventListener('error', function(e){
+            try {
+              var msg = (e && e.message) ? e.message : String(e);
+              var stack = (e && e.error && e.error.stack) ? e.error.stack : (e && e.error ? String(e.error) : null);
+              console.error('Window error caught:', e);
+              showErrorOverlay(msg, stack);
+            } catch(err){}
+          });
+
+          window.addEventListener('unhandledrejection', function(e){
+            try {
+              var reason = (e && e.reason) ? e.reason : e;
+              var msg = (reason && reason.message) || String(reason);
+              var stack = (reason && reason.stack) ? reason.stack : null;
+              console.error('Unhandled rejection:', e);
+              showErrorOverlay(msg, stack);
+            } catch(err){}
+          });
+
+          // Expose for runtime callers (React error boundaries etc.)
+          try { window.__pm_showErrorOverlay = showErrorOverlay; } catch(e) {}
+
+          // Small beacon to verify head script executed
+          try { window.__pm_head_init = true; } catch(e) {}
+        } catch(e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
